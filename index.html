@@ -60,19 +60,29 @@
       min-height: 420px; padding: 54px 0 62px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center;
       position: relative; overflow: hidden;
     }
-    .hero::before { content: ''; position: absolute; width: 340px; height: 340px; border-radius: 50%; background: var(--mint); right: 5%; top: 10px; z-index: -1; filter: blur(.2px); }
-    .hero::after { content: '◌'; position: absolute; right: 14%; bottom: 12px; color: var(--blue); font-size: 180px; line-height: 1; opacity: .8; z-index: -1; transform: rotate(-22deg); }
     .eyebrow { color: var(--blue); font-size: 12px; text-transform: uppercase; letter-spacing: .16em; font-weight: 700; margin-bottom: 18px; }
     h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; letter-spacing: -.055em; margin: 0; }
     h1 { max-width: 700px; font-size: clamp(50px, 8vw, 96px); line-height: .92; font-weight: 700; }
     h1 em { color: var(--blue); font-style: normal; }
     .hero-copy { max-width: 510px; margin: 24px 0 0; color: var(--muted); font-size: 18px; }
-    .hero-side { justify-self: end; max-width: 310px; }
-    .signal-card { background: var(--ink); color: white; border-radius: 28px; padding: 26px; box-shadow: var(--shadow); transform: rotate(3deg); }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; }
+    .hero-stat { display: flex; flex-direction: column; gap: 2px; }
+    .hero-stat strong { font: 700 25px/.95 'Space Grotesk', sans-serif; letter-spacing: -.05em; }
+    .hero-stat span { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+    .hero-side { justify-self: end; width: min(100%, 350px); }
+    .signal-card { position: relative; background: var(--ink); color: white; border-radius: 28px; padding: 28px; box-shadow: var(--shadow); transform: rotate(3deg); overflow: hidden; }
+    .signal-card::after { content: ''; position: absolute; width: 170px; height: 170px; border: 1px solid rgba(184,241,223,.5); border-radius: 50%; right: -54px; bottom: -74px; box-shadow: 0 0 0 18px rgba(184,241,223,.08), 0 0 0 36px rgba(184,241,223,.05); }
     .signal-card small { color: var(--mint); text-transform: uppercase; letter-spacing: .14em; font-weight: 700; font-size: 10px; }
-    .signal-card blockquote { font: 600 27px/1.08 'Space Grotesk', sans-serif; margin: 30px 0 28px; letter-spacing: -.04em; }
+    .signal-card blockquote { font: 600 27px/1.08 'Space Grotesk', sans-serif; margin: 30px 0 28px; letter-spacing: -.04em; max-width: 250px; }
     .signal-card .mini-line { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,.22); padding-top: 14px; color: #dbe2ec; font-size: 13px; }
+    .signal-card .mini-line strong { color: var(--apricot); font-weight: 700; }
     .signal-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; background: var(--apricot); margin-right: 8px; vertical-align: -1px; }
+    .hero-review { margin-top: 18px; padding: 16px 18px; background: white; border: 1px solid var(--line); border-radius: 18px; transform: translateX(-16px); box-shadow: 0 12px 30px rgba(20,33,61,.08); }
+    .hero-review-label { color: var(--blue); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
+    .hero-review-title { margin-top: 5px; font: 700 21px/1 'Space Grotesk', sans-serif; letter-spacing: -.04em; }
+    .hero-review p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+    .hero-review a { display: inline-block; margin-top: 10px; color: var(--blue); font-size: 13px; font-weight: 700; text-decoration: none; }
+    .hero-review a:hover { text-decoration: underline; }
 
     .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 22px; }
     .section-head h2 { font-size: clamp(30px, 4vw, 48px); }
@@ -152,15 +162,45 @@
       .section-head { display: block; } .section-head p { text-align: left; margin-top: 8px; }
     }
     @media (max-width: 570px) {
+      body { overflow-x: hidden; }
       .shell { padding: 0 18px; }
-      .topbar { align-items: flex-start; } nav { display: none; }
-      .header-note { text-align: right; max-width: 130px; }
-      .hero { padding: 40px 0 54px; } .hero::before { width: 260px; height: 260px; right: -90px; top: 50px; }
-      h1 { font-size: 56px; }
-      .grid { grid-template-columns: 1fr; }
-      .controls { padding: 12px; } select, .filter-button { flex: 1; }
-      .footer-inner { display: block; } .footer-inner span + span { display: block; margin-top: 8px; }
+      .topbar { align-items: center; padding-top: 18px; padding-bottom: 12px; flex-wrap: wrap; }
+      .brand-name { font-size: 17px; }
+      nav { display: flex; width: 100%; justify-content: flex-end; gap: 18px; margin-top: 4px; }
+      nav a { font-size: 13px; }
+      .hero { min-height: auto; padding: 48px 0 46px; }
+      .hero::before { width: 220px; height: 220px; right: -105px; top: 24px; }
+      .hero::after { right: -28px; bottom: 0; font-size: 120px; }
+      .eyebrow { font-size: 10px; letter-spacing: .13em; margin-bottom: 14px; }
+      h1 { font-size: clamp(48px, 15vw, 64px); line-height: .94; }
+      .hero-copy { margin-top: 20px; font-size: 16px; line-height: 1.55; }
+      .library { padding-top: 8px; padding-bottom: 58px; }
+      .section-head h2 { font-size: 38px; }
+      .section-head p { font-size: 14px; line-height: 1.45; }
+      .controls { padding: 10px; gap: 8px; }
+      .search-wrap, .controls select { flex-basis: 100%; }
+      select { width: 100%; }
+      .filter-button { flex: 1 1 calc(33.333% - 6px); min-width: 0; padding: 0 8px; font-size: 13px; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
+      .cover { aspect-ratio: 2 / 3; }
+      .card-body { padding: 17px 16px 16px; }
+      .card h3 { font-size: 28px; }
+      .card-text { font-size: 15px; line-height: 1.55; }
+      .card-footer { align-items: flex-end; }
+      .open-button { font-size: 13px; text-align: right; }
+      .about { padding: 4px 0 58px; }
+      .about-inner { display: block; padding: 25px 22px; border-radius: 20px; }
+      .about h2 { font-size: 42px; margin-bottom: 24px; }
+      .about-copy { font-size: 16px; }
+      .modal { border-radius: 20px; }
       .modal-top, .modal-content { padding-left: 20px; padding-right: 20px; }
+      .modal-top h2 { font-size: 31px; }
+      .modal-cover { width: 125px; max-height: 190px; margin-bottom: 18px; }
+      .modal-actions { flex-direction: column; }
+      .modal-actions button { width: 100%; }
+      footer { padding-bottom: 24px; }
+      .footer-inner { display: block; }
+      .footer-inner span + span { display: block; margin-top: 8px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
   </style>
@@ -184,13 +224,23 @@
         <div class="eyebrow">Jacqueline Küfner · Bücher & Hörbücher</div>
         <h1>Geschichten,<br /><em>die nachklingen.</em></h1>
         <p class="hero-copy">Ein persönlicher Blog für Bücher und Hörbücher — mit ehrlichen Rezensionen, klaren Empfehlungen und Gedanken zu Geschichten, die im Gedächtnis bleiben.</p>
+        <div class="hero-stats" aria-label="Blog-Übersicht">
+          <div class="hero-stat"><strong>1</strong><span>Rezension</span></div>
+          <div class="hero-stat"><strong>4,5/5</strong><span>Bewertung</span></div>
+          <div class="hero-stat"><strong>Fantasy</strong><span>Lieblingswelt</span></div>
+        </div>
       </div>
       <div class="hero-side">
         <div class="signal-card">
-          <small>Die Leitfrage</small>
-          <div style="font:700 64px/.9 'Space Grotesk',sans-serif; letter-spacing:-.06em; margin:30px 0 8px;">01</div>
-          <div style="color:#dbe2ec;font-size:14px;">Erste Rezension im Regal</div>
-          <div class="mini-line"><span><i class="signal-dot"></i>persönlich gelesen</span><span>01 Eintrag</span></div>
+          <small>Gerade gelesen</small>
+          <blockquote>„Eine dunkle Geschichte mit starkem Sog.“</blockquote>
+          <div class="mini-line"><span><i class="signal-dot"></i>Alchemised</span><strong>4,5 / 5</strong></div>
+        </div>
+        <div class="hero-review">
+          <div class="hero-review-label">Neue Rezension</div>
+          <div class="hero-review-title">Alchemised</div>
+          <p>SenLinYu · Buch · Fantasy</p>
+          <a href="#library">Zur Rezension →</a>
         </div>
       </div>
     </section>
