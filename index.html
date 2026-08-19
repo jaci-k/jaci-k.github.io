@@ -91,9 +91,12 @@
     .library { padding: 18px 0 90px; }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px; background: var(--white); border: 1px solid var(--line); border-radius: 18px; margin-bottom: 26px; }
     .search-wrap { flex: 1 1 260px; position: relative; }
-    .search-wrap span { position: absolute; left: 14px; top: 10px; font-size: 18px; }
-    input, select { min-height: 44px; border: 1px solid var(--line); background: #fbfcfe; border-radius: 12px; color: var(--ink); }
-    input { width: 100%; padding: 0 14px 0 42px; }
+    .search-icon { position: absolute; left: 16px; top: 50%; width: 15px; height: 15px; transform: translateY(-58%); border: 2px solid var(--muted); border-radius: 50%; pointer-events: none; z-index: 1; }
+    .search-icon::after { content: ''; position: absolute; width: 7px; height: 2px; right: -5px; bottom: -3px; background: var(--muted); border-radius: 2px; transform: rotate(45deg); transform-origin: left center; }
+    input, select { height: 44px; min-height: 44px; border: 1px solid var(--line); background: #fbfcfe; border-radius: 12px; color: var(--ink); }
+    input { width: 100%; padding: 0 14px 0 44px; line-height: 1; }
+    #search { appearance: none; -webkit-appearance: none; padding-left: 44px !important; text-indent: 0; }
+    input::placeholder { color: #7b8799; opacity: 1; }
     select { padding: 0 34px 0 14px; }
     .filter-button { min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); padding: 0 16px; font-weight: 700; }
     .filter-button.active, .filter-button:hover { background: var(--blue); border-color: var(--blue); color: white; }
@@ -168,12 +171,18 @@
       .brand-name { font-size: 17px; }
       nav { display: flex; width: 100%; justify-content: flex-end; gap: 18px; margin-top: 4px; }
       nav a { font-size: 13px; }
-      .hero { min-height: auto; padding: 48px 0 46px; }
+      .hero { min-height: auto; padding: 48px 0 46px; text-align: center; justify-items: center; }
+      .hero > div:first-child { width: 100%; display: flex; flex-direction: column; align-items: center; }
       .hero::before { width: 220px; height: 220px; right: -105px; top: 24px; }
       .hero::after { right: -28px; bottom: 0; font-size: 120px; }
       .eyebrow { font-size: 10px; letter-spacing: .13em; margin-bottom: 14px; }
       h1 { font-size: clamp(48px, 15vw, 64px); line-height: .94; }
-      .hero-copy { margin-top: 20px; font-size: 16px; line-height: 1.55; }
+      .hero-copy { margin-top: 20px; font-size: 16px; line-height: 1.55; max-width: 440px; }
+      .hero-stats { justify-content: center; gap: 18px; }
+      .hero-stat { align-items: center; }
+      .hero-side { justify-self: center; width: min(100%, 350px); }
+      .signal-card { transform: none; }
+      .hero-review { transform: none; text-align: left; }
       .library { padding-top: 8px; padding-bottom: 58px; }
       .section-head h2 { font-size: 38px; }
       .section-head p { font-size: 14px; line-height: 1.45; }
@@ -255,7 +264,7 @@
       </div>
 
       <div class="controls" aria-label="Rezensionen filtern">
-        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Titel, Autor oder Thema suchen …" aria-label="Rezensionen durchsuchen" /></div>
+        <div class="search-wrap"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Titel, Autor oder Thema suchen …" aria-label="Rezensionen durchsuchen" /></div>
         <select id="genre" aria-label="Nach Genre filtern"><option value="all">Alle Genres</option><option value="Fantasy">Fantasy</option><option value="Roman">Roman</option><option value="Krimi">Krimi</option><option value="Sachbuch">Sachbuch</option></select>
         <button class="filter-button active" data-format="all">Alles</button>
         <button class="filter-button" data-format="Buch">Bücher</button>
